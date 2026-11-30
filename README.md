@@ -7,7 +7,7 @@ Final project, B.Sc. Computer Science, Afeka College of Engineering (2026–2027
 | | |
 |---|---|
 | **Supervisor** | Dr. Yair Even-Zohar |
-| **Team** | Idan Lachovitz ([@IdanLachovitz](https://github.com/IdanLachovitz)) · Idan Pekler ([@idanpekler](https://github.com/idanpekler)) · Shai Aharon |
+| **Team** | Idan Lachovitz ([@IdanLachovitz](https://github.com/IdanLachovitz)) · Idan Pekler ([@idanpekler](https://github.com/idanpekler)) · Shai Aharon ([@shaimanger32-alt](https://github.com/shaimanger32-alt)) |
 | **Status** | Phase 1: definition, research & analysis |
 
 ---
@@ -88,7 +88,7 @@ GetHandyMan is a joint project, created and owned equally by all three team memb
 |--------|--------|
 | Idan Lachovitz | [@IdanLachovitz](https://github.com/IdanLachovitz) |
 | Idan Pekler | [@idanpekler](https://github.com/idanpekler) |
-| Shai Aharon | — |
+| Shai Aharon | [@shaimanger32-alt](https://github.com/shaimanger32-alt) |
 
 ## How we work
 
