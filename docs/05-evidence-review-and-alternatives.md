@@ -1,9 +1,9 @@
 # GetHandyMan — Evidence Review and Alternatives
 
-**Course milestone:** Review and alternatives (due class 4) · **Version:** 1.0 — November 2026
+**Course milestone:** Review and alternatives (due class 4) · **Version:** 1.1 — 30 Nov 2026
 **Team:** Idan Lachovitz, Idan Pekler, Shai Aharon · **Supervisor:** Dr. Yair Even-Zohar
 
-This document links the evidence we collected to the decisions it changed. It then compares the credible alternatives, defines the first feasibility experiment and sets out a delivery plan. The full discussion of the sources is in the [Literature Review](02-literature-review.md) and the [Competitors Review](03-competitors-review.md).
+This document links the evidence we collected to the decisions it changed. It then compares the credible alternatives, defines the first feasibility experiment and sets out a delivery plan. Version 1 follows the [Team Decisions](08-team-decisions.md): text descriptions only (no photos), general handyman work, one city. The full discussion of the sources is in the [Literature Review](02-literature-review.md) and the [Competitors Review](03-competitors-review.md).
 
 ---
 
@@ -19,7 +19,7 @@ This document links the evidence we collected to the decisions it changed. It th
 | D2 | Which quote mechanism should the marketplace use: open bidding, fixed prices, or something else? |
 | D3 | How can we estimate a professional's price reliability when most professionals have only a few jobs? |
 | D4 | How should the fee be designed so that transactions stay on the platform? |
-| D5 | Can a vision–language model diagnose common household faults from phone photos well enough to be useful? |
+| D5 | Can a language model diagnose common handyman jobs from a short text description well enough to be useful? (Photos are deferred to version 2 by team decision Q32.) |
 
 **Sources and boundaries.**
 - **Source types:** peer-reviewed papers on economics, statistics and ML; existing products, judged by their observed workflow rather than their marketing; post-mortems of failed products; and Israeli market data.
@@ -54,7 +54,7 @@ This document links the evidence we collected to the decisions it changed. It th
 | E10 | Thumbtack (product workflow) | Pros pay per lead even when no job results; this is the most common pro complaint | Third-party summaries | Do not charge per lead; charge per completed job | D4 |
 | E11 | Homejoy post-mortem (article) | Shutdown linked to worker-classification lawsuits, leakage, and a scheduling algorithm that ignored travel time | Journalistic account | Model travel time in any scheduling; design against leakage | D4 |
 | E12 | Midrag (Israeli product) | Ratings plus a price list built from completed jobs, by service type | Generic per service, not per case; no on-site change protocol | Our gap is a case-specific range and protection after award, not a generic price list | D2 |
-| E13 | Photo-to-estimate apps, e.g. RepairValueAI (products) | Consumer apps already diagnose a fault from a photo and show an estimate | Standalone; not linked to real quotes; US prices | Photo diagnosis is plausible (D5), but it still needs a local, measured evaluation (§5) | D5 |
+| E13 | Photo-to-estimate apps, e.g. RepairValueAI (products) | Consumer apps already diagnose a fault from a photo and show an estimate | Standalone; not linked to real quotes; US prices | AI diagnosis of household jobs is plausible (D5), but it needs a local, measured evaluation (§6). Version 1 uses text only | D5 |
 
 The full references for [2]–[12] are in the [Literature Review](02-literature-review.md#references).
 
@@ -64,17 +64,17 @@ The full references for [2]–[12] are in the [Literature Review](02-literature-
 
 **Theme B: Ranking and reputation (E4–E6, E9, E12).** Scoring auctions show that ranking need not be by price alone. Reputation research shows that star ratings do not capture price honesty and fail for newcomers. Products confirm this in practice: TaskRabbit dropped open bidding because quotes were not comparable, and Midrag gives a generic price list but nothing per case. The sources disagree on *what* to score, attributes versus reputation. We combine them into one score, **expected quote × shrunken overrun factor**, which is behaviour-based and fair to newcomers. *Remaining uncertainty:* whether shrinkage is strong enough to stop strategic pros without punishing honest ones. The simulator tests this (§6).
 
-**Theme C: The role of AI and the fee (E7, E8, E10, E11, E13).** Photo diagnosis is technically plausible, but language models invent numbers. We therefore split the work: the AI produces a checkable structured diagnosis, and a deterministic engine produces prices. On the business side, per-lead fees and trust-driven leakage both argue for a fee charged only on completed work, with on-platform value such as price protection and change-of-scope arbitration.
+**Theme C: The role of AI and the fee (E7, E8, E10, E11, E13).** AI diagnosis is technically plausible (from text in version 1, from photos in version 2), but language models invent numbers. We therefore split the work: the AI produces a checkable structured diagnosis, and a deterministic engine produces prices. On the business side, per-lead fees and trust-driven leakage both argue for a fee charged only on completed work, with on-platform value such as price protection and change-of-scope arbitration.
 
 ## 4. Decisions changed by the evidence
 
 | Before the review | After the review | Evidence |
 |-------------------|------------------|----------|
-| "AI estimates the price from the photo" | AI only diagnoses, in a closed taxonomy; the price comes from the pricing engine | E8, E13 |
+| "AI estimates the price from the photo" | AI only diagnoses (from text in version 1), in a closed taxonomy; the price comes from the pricing engine | E8, E13 |
 | Open bidding: lowest quote first | Contingent quotes per scenario, ranked by expected final price | E3, E4, E9 |
 | Use star ratings as the reliability signal | Behaviour-based overrun factor with Empirical Bayes shrinkage | E5, E6 |
 | Commission or per-lead fee, undecided | Commission only on completed jobs, capped at ₪150 | E7, E10 |
-| Change of price handled by chat | Documented, AI-verified change-of-scope protocol; customer decides | E1, E2, E11 |
+| Change of price handled by chat | A recorded price-change request (scenario from the agreement, or a written reason); the customer approves before work continues. Photo evidence and AI verification are added in version 2 | E1, E2, E11 |
 
 **Contribution.** We implement and evaluate a marketplace mechanism that combines a structured AI diagnosis, contingent quotes, a verified change-of-scope protocol, and a shrinkage-based reliability score used inside the ranking.
 
@@ -96,23 +96,23 @@ The criteria are user value (coverage of the core journey and the bait-and-switc
 - **Main benefit:** A4 is the only option that addresses the *on-site* price change, which is the user's core problem.
 - **Cost we accept:** more implementation work, and dependence on an AI service and a seed price table.
 - **When we would reconsider:**
-  - If FE1 shows that photo diagnosis is too weak, we keep the mechanism but replace AI diagnosis with a guided questionnaire, choosing the fault type from a list.
-  - If seed price data cannot be collected, we restrict the MVP to one trade (plumbing).
+  - If FE1 shows that text diagnosis is too weak, we keep the mechanism but replace AI diagnosis with a guided questionnaire, choosing the job type from a list.
+  - If seed price data cannot be collected for the whole handyman taxonomy, we restrict the MVP to the 5 most common job types.
 
 ## 6. Feasibility experiment
 
-**FE1: Can photo diagnosis support the scenario tree?** This is our largest technical uncertainty, because every later step depends on the `fault_type` being right.
+**FE1: Can text diagnosis support the scenario tree?** This is our largest technical uncertainty, because every later step depends on the `fault_type` being right.
 
 | Item | Plan |
 |------|------|
-| Question | Can a hosted vision–language model map phone photos plus a short text to the correct fault type in our closed taxonomy? |
-| Small test | 50 labelled cases: 10 fault types in plumbing and electrical, 5 cases each, photographed by the team and by family members. Prompt with strict JSON output. Run each case twice |
+| Question | Can a hosted language model map a customer's short Hebrew text description to the correct job type in our closed handyman taxonomy? |
+| Small test | 50 labelled descriptions: 10 handyman job types (e.g. TV mounting, furniture assembly, shelf hanging, door hinge repair), 5 descriptions each, written by family members and friends who were not told the labels. Prompt with strict JSON output. Run each case twice |
 | Measurements | Top-1 and top-3 accuracy; share of outputs that are valid JSON; agreement between the two runs; latency per case |
-| Decision rule | **Continue** if top-3 ≥ 70% and valid JSON ≥ 98%. **Change** if top-3 is below 70%: reduce the taxonomy, require the follow-up photo, or fall back to the guided questionnaire (§5) |
+| Decision rule | **Continue** if top-3 ≥ 70% and valid JSON ≥ 98%. **Change** if top-3 is below 70%: reduce the taxonomy, rely more on the follow-up question, or fall back to the guided questionnaire (§5) |
 | Owner / reviewer | Idan Pekler / Shai Aharon |
 | Time limit | 2 weeks (by 13 Dec 2026), before any app work depends on diagnosis output |
 
-**FE2 (smaller): Seed price data.** Interview 8–10 professionals and collect a price per scenario for the same 10 fault types. Continue if at least 6 of the 10 fault types get prices from at least 5 pros. Otherwise, start with plumbing only. Owner: Idan Lachovitz.
+**FE2 (smaller): Seed price data.** Interview 8–10 handymen and collect a price per scenario for the same 10 job types. Continue if at least 6 of the 10 job types get prices from at least 5 handymen. Otherwise, start with the 5 best-covered job types. Owner: Idan Lachovitz.
 
 ## 7. Milestones and ownership
 
@@ -120,17 +120,17 @@ Every milestone shows a working outcome, not a document. Owners and reviewers ar
 
 | Milestone | Demonstrable result | Dependency | Owner / reviewer | Target |
 |-----------|---------------------|------------|------------------|--------|
-| M1 Data baseline | Taxonomy (30–50 fault types) and seed price table load into the database; FE1 and FE2 reported | Access to labelled photos and pro interviews | Idan Pekler / Idan Lachovitz | Dec 2026 |
+| M1 Data baseline | Handyman taxonomy (about 20–30 job types) and seed price table load into the database; FE1 and FE2 reported | Labelled descriptions and handyman interviews | Idan Pekler / Idan Lachovitz | Dec 2026 |
 | M2 Core journey | A customer creates a request, gets a diagnosis and scenario tree, and 2 test pros submit contingent quotes that appear ranked | M1 | Idan Lachovitz / Shai Aharon | Feb 2027 |
-| M3 Change of scope end to end | A pro reports a change with in-app evidence; the AI verdict appears; the customer approves, stops or asks for a second opinion; the outcome updates θ | M2 | Shai Aharon / Idan Pekler | Mar 2027 |
+| M3 Price change end to end | A provider requests a price change (scenario or written reason); the customer approves or stops in the app; the outcome updates θ (Detailed Design) | M2 | Shai Aharon / Idan Pekler | Mar 2027 |
 | M4 Mechanism evidence | Simulator compares M0, M1 and M2 over 52 simulated weeks with several seeds | Ranking module from M2 | Idan Lachovitz / Idan Pekler | Apr 2027 |
 | M5 Release check | Another student installs and runs the demo from the README, then a 2-week pilot runs | M2, M3 | Idan Pekler / Shai Aharon | May 2027 |
 
 **Capacity and buffer.** Each member plans about 8 hours a week. One week in five is reserved for integration and rework, and the plan is reviewed after every supervisor meeting.
 
-**Next task.** Collect and label the first 20 FE1 cases. *Completion check:* a CSV file with photo path, true fault type and source exists in the repository's `research/fe1/` folder.
+**Next task.** Collect and label the first 20 FE1 cases. *Completion check:* a CSV file with description text, true job type and author (anonymised) exists in the repository's `research/fe1/` folder.
 
 ## 8. Remaining uncertainty
 
-- **FE1 photos:** our test photos are taken by the team and their families, so FE1 accuracy may be higher than with real customers' photos.
-- **Change-of-scope verifier:** we have no evidence yet on how often its "visible originally" verdict is correct. This is measured with staged examples in M3.
+- **FE1 descriptions:** written by people we know, so FE1 accuracy may be higher than with real customers' descriptions.
+- **Written reasons vs. photos:** we do not yet know whether customers trust a written reason enough without a photo. We will ask pilot customers, and the answer feeds the version-2 decision on photos.

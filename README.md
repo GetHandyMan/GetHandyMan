@@ -16,6 +16,8 @@ Final project, B.Sc. Computer Science, Afeka College of Engineering (2026–2027
 
 A customer photographs a fault and describes it in text or a voice note. Nearby professionals send price quotes, and the customer chooses. The problem we solve is **bait-and-switch**: a deliberately low quote, then a price jump on site. GetHandyMan combines four components: **(1)** an AI that *diagnoses* the fault but never sets the price, **(2)** contingent quotes in which every plausible scenario is priced in advance, **(3)** a documented, AI-verified change-of-scope protocol, and **(4)** ranking by *expected final price* = quote × the professional's Bayesian overrun factor. Together they make a deliberately low quote stop paying off.
 
+> **Version 1 scope** ([Team Decisions](docs/08-team-decisions.md)): general handyman work in one city, Hebrew only, **text descriptions without photos**, website and app, Google login. Photos and AI photo verification are planned for version 2.
+
 ## Documents
 
 | # | Document | Status |
@@ -26,7 +28,8 @@ A customer photographs a fault and describes it in text or a voice note. Nearby 
 | 4 | [Project Analysis](docs/04-project-analysis.md) | ✅ Draft v0.1 |
 | — | [Meeting Log](docs/meetings/README.md) | Ongoing |
 | 5 | [Business Plan](docs/business-plan/business-plan.md) (Hebrew) | ✅ Draft v0.1 |
-| 6 | [Clickable Prototype — 5 screens](docs/prototype/README.md) | ✅ v0.1 (share link to be added) |
+| 6 | [Clickable Prototype — 5 screens](docs/prototype/README.md) | ✅ v0.1 (full vision, incl. photos; share link to be added) |
+| 7 | [Team Decisions — version 1 scope](docs/08-team-decisions.md) | ✅ v1.0 (2 of 3 votes) |
 
 ### Course submissions
 
@@ -34,7 +37,7 @@ A customer photographs a fault and describes it in text or a voice note. Nearby 
 |-----|------------|--------|----------|
 | Class 4 | Review and alternatives | 2–5 pages | [Evidence Review and Alternatives](docs/05-evidence-review-and-alternatives.md) |
 | Class 6 | Requirements | 2–4 pages | [Requirements: Testable MVP Scope](docs/06-requirements.md) |
-| Class 8 | Detailed design | 5–10 pages | [Detailed Design: Change of Scope, End to End](docs/07-detailed-design-change-of-scope.md) |
+| Class 8 | Detailed design | 5–10 pages | [Detailed Design: Price Change During a Job, End to End](docs/07-detailed-design-change-of-scope.md) |
 
 ## How it works
 
@@ -70,6 +73,7 @@ GetHandyMan/
     ├── 05-evidence-review-and-alternatives.md
     ├── 06-requirements.md
     ├── 07-detailed-design-change-of-scope.md
+    ├── 08-team-decisions.md
     ├── business-plan/
     │   └── business-plan.md
     ├── prototype/
