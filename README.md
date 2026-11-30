@@ -59,6 +59,9 @@ flowchart LR
 ```
 GetHandyMan/
 ├── README.md
+├── CONTRIBUTING.md            # team agreement (branches, reviews, merges)
+├── .github/
+│   └── pull_request_template.md
 └── docs/
     ├── 01-project-definition.md
     ├── 02-literature-review.md
@@ -86,6 +89,10 @@ GetHandyMan is a joint project, created and owned equally by all three team memb
 | Idan Lachovitz | [@IdanLachovitz](https://github.com/IdanLachovitz) |
 | Idan Pekler | [@idanpekler](https://github.com/idanpekler) |
 | Shai Aharon | — |
+
+## How we work
+
+All changes go through a reviewed pull request. See the [Team Agreement](CONTRIBUTING.md).
 
 ## Project management
 

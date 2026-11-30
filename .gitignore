@@ -1,14 +1,36 @@
-# Python
+# Secrets — never commit (use .env.example with harmless values instead)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+service-account*.json
+
+# Python (backend, AI services, simulator)
 __pycache__/
 *.py[cod]
 .venv/
 venv/
-.env
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
 
 # Node
 node_modules/
 
-# Media & data (too large for git)
+# Flutter / Dart (mobile app)
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+android/local.properties
+android/.gradle/
+ios/Pods/
+ios/.symlinks/
+
+# Media & data (too large for git — agree on a storage plan first)
 *.mp4
 *.mkv
 *.webm
@@ -17,10 +39,8 @@ node_modules/
 data/raw/
 data/cache/
 
-# Models / indexes
+# Models
 models/
-*.faiss
-qdrant_storage/
 
 # IDE / OS
 .idea/
