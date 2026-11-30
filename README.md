@@ -28,6 +28,14 @@ A customer photographs a fault and describes it in text or a voice note. Nearby 
 | 5 | [Business Plan](docs/business-plan/business-plan.md) (Hebrew) | ✅ Draft v0.1 |
 | 6 | [Clickable Prototype — 5 screens](docs/prototype/README.md) | ✅ v0.1 (share link to be added) |
 
+### Course submissions
+
+| Due | Submission | Length | Document |
+|-----|------------|--------|----------|
+| Class 4 | Review and alternatives | 2–5 pages | [Evidence Review and Alternatives](docs/05-evidence-review-and-alternatives.md) |
+| Class 6 | Requirements | 2–4 pages | [Requirements: Testable MVP Scope](docs/06-requirements.md) |
+| Class 8 | Detailed design | 5–10 pages | [Detailed Design: Change of Scope, End to End](docs/07-detailed-design-change-of-scope.md) |
+
 ## How it works
 
 ```mermaid
@@ -56,6 +64,9 @@ GetHandyMan/
     ├── 02-literature-review.md
     ├── 03-competitors-review.md
     ├── 04-project-analysis.md
+    ├── 05-evidence-review-and-alternatives.md
+    ├── 06-requirements.md
+    ├── 07-detailed-design-change-of-scope.md
     ├── business-plan/
     │   └── business-plan.md
     ├── prototype/
