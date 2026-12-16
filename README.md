@@ -97,3 +97,5 @@ All changes go through a reviewed pull request. See the [Team Agreement](CONTRIB
 ## Project management
 
 Tasks are tracked on the repository's GitHub Project board (Iterative Development template), with one iteration per week aligned to supervisor milestones.
+
+Payments in version 1 are processed with real credit cards.
