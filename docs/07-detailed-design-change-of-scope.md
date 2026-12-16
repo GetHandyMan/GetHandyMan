@@ -280,6 +280,34 @@ When a job closes, every approved change contributes `w · Δ` to the provider's
 | Stopped or expired | Δ = 0; recorded in the provider's statistics (share of stopped jobs) |
 | Withdrawn | Ignored |
 
+### 7.1 The base price of the overrun
+
+§7 says what each change adds to F′, but not what F′ is compared with. Project Analysis §6.4 defines Q as the agreed price of the scenario that **actually happened**. With the in-agreement changes of version 1, that reading counts the increase twice: the new scenario price is already inside Q, and α·Δ is added on top.
+
+**Rule.** Q is the agreed price **when the job was confirmed**, before any change: the `old_price` of the job's first approved change, or `agreed_price` if there is none. Then F′ = Q + Σ w·Δ and y = ln(F′ / Q).
+
+**Check.** Job confirmed at S1 (₪250), S2 (₪380) approved, α = 0.2: F′ = 250 + 0.2 × 130 = ₪276, y = ln(276 / 250) ≈ 0.099.
+
+### 7.2 Known limitation: claiming a scenario that did not happen
+
+Version 1 has no photo evidence (Q32), so an in-agreement change rests on the provider's word and the customer's approval. The weight α assumes the claim is true.
+
+Illustration with the parameters of Analysis §6.4 (μ = ln 1.10, τ = 0.15, σ = 0.25, α = 0.2). A provider prices S1/S2/S3 at ₪250/380/700, with a history of 20 jobs confirmed at S1:
+
+| Share of jobs where S2 is claimed | θ | Expected final price shown | Customer pays when S2 is claimed |
+|---|---|---|---|
+| 0% | 1.01 | ₪338 | (never claimed) |
+| 30% (equal to p(S2)) | 1.04 | ₪347 | ₪380 |
+| 100% | 1.11 | ₪369 | ₪380 |
+
+Claiming S2 every time raises the price paid from ₪250 to ₪380 (+52%), but the ranking score is only about 6% worse than with the expected 30%. The claims also feed the scenario counts (Analysis §6.6), so they push p(S2) up for everyone.
+
+**Proposed mitigation (for team decision):**
+- Store, per provider, how often a job moves to a more expensive scenario, next to the rate expected from p(s).
+- Flag the provider for admin review when the gap is unlikely by chance. Example: with an expected rate of 40%, 13 or more of 20 jobs has a probability of about 2% under a one-sided binomial test.
+- The flag does not change the ranking by itself.
+- Test in the simulator a strategic provider who quotes S1 low and always claims S2, for several values of α, before fixing α.
+
 ## 8. Evaluation connection: acceptance tests
 
 | Test | Covers | Steps | Pass when |
